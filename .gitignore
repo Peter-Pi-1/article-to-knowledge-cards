@@ -1,0 +1,9 @@
+# AI 助手内部数据（工作记忆、会话配置）
+.workbuddy/
+
+# 构建产物
+dist/
+
+# 系统与编辑器杂项
+.DS_Store
+Thumbs.db

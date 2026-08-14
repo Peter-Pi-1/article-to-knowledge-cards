@@ -1,0 +1,46 @@
+# OpenAI 兼容 Agent 配置
+# 本文件描述该 Skill 在 OpenAI 风格智能体中的调用方式与约束，
+# 详细流程指令见同目录 SKILL.md。
+
+name: make-knowledge-cards
+display_name: 知识卡片生成器
+description: >-
+  将用户粘贴的文章或本地 Markdown/TXT 文件转换成 5~8 张知识卡片。
+  每张卡片包含标题、核心知识、简明解释、例子或自测问题。
+version: 1.0.0
+license: MIT
+
+capabilities:
+  - 把长文章提炼为结构化知识卡片
+  - 从本地 Markdown/TXT 文件生成复习卡片
+  - 去重与知识点合并
+
+input:
+  types:
+    - pasted_text   # 用户直接粘贴的文章文本
+    - file          # 本地 .md / .txt 文件
+  max_cards: 8
+  min_cards: 5
+  card_schema:
+    title: 标题（短句或关键词）
+    core_knowledge: 核心知识（一句话陈述）
+    explanation: 简明解释（2~3 句通俗转述）
+    example_or_quiz: 例子（原文例子）或自测问题
+
+output:
+  format: markdown
+  structure: 开头一行来源说明 + 5~8 张卡片 + 必要的不足说明
+
+constraints:
+  - 只提取真正重要的知识，一张卡片只讲一个知识点
+  - 删除重复内容，相近要点合并
+  - 不得编造原文没有的信息、数据或结论
+  - 信息不足时不强行凑卡片数量，并明确告知用户
+
+unsupported:
+  - 网页抓取
+  - PDF 文件
+  - Anki 导出
+  - 图形界面
+
+instructions_file: ../SKILL.md
